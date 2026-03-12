@@ -1,0 +1,104 @@
+{
+  "theme": "dark",
+  "categories": [],
+  "resourceTypes": [
+    "Documentation",
+    "Tutorial",
+    "Reference",
+    "Tool",
+    "Article",
+    "Design",
+    "Component Library",
+    "Inspiration"
+  ],
+  "tabs": [],
+  "activeTabId": null,
+  "projectOrder": [],
+  "sidebarCollapsed": false,
+  "version": 1,
+  "geminiApiKeys": [],
+  "voiceSettings": {
+    "mode": "push-to-talk",
+    "commands": [
+      {
+        "id": "cmd-add-feature",
+        "phrase": "add feature {feature} to {project}",
+        "action": "addFeature",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-set-status",
+        "phrase": "set {project} to {status}",
+        "action": "setStatus",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-navigate",
+        "phrase": "go to {project}",
+        "action": "navigate",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-open",
+        "phrase": "open {project}",
+        "action": "navigate",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-star",
+        "phrase": "star {project}",
+        "action": "star",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-archive",
+        "phrase": "archive {project}",
+        "action": "archive",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-add-todo",
+        "phrase": "add todo {text} to {project}",
+        "action": "addTodo",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-add-task",
+        "phrase": "add task {text} to {project}",
+        "action": "addTodo",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-work-on",
+        "phrase": "work on {project}",
+        "action": "startProject",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-start",
+        "phrase": "start {project}",
+        "action": "startProject",
+        "parameters": {}
+      },
+      {
+        "id": "cmd-launch",
+        "phrase": "launch {project}",
+        "action": "startProject",
+        "parameters": {}
+      }
+    ],
+    "hotkey": "F5",
+    "autoSend": false,
+    "pttAutoSend": false,
+    "inputDeviceId": "default",
+    "outputDeviceId": "default",
+    "deepgramKey": "",
+    "ttsEnabled": false,
+    "ttsModel": "aura-2-arcas-en"
+  },
+  "projectSettings": {
+    "ide": "cursor",
+    "startClaude": false,
+    "workDirectory": ""
+  }
+}
