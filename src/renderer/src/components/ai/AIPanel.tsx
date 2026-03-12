@@ -906,10 +906,9 @@ export default function AIPanel({ isOpen, onClose, mode, onToggleMode, initialQu
     const delegateToTextGemini = (prompt: string) => {
       console.log('[LIVE-DELEGATE] Sending to text Gemini:', prompt)
 
-      // Add user message + delegation tag to chat
+      // Add delegation tag to chat (user message already added by turn-complete)
       setMessages(prev => [
         ...prev,
-        { role: 'user', content: prompt, voice: true },
         { role: 'ai', source: 'gemini', content: '', delegation: { from: 'gemini', to: 'gemini', prompt, status: 'working' } },
       ])
       setLiveDelegations(prev => [...prev, prompt.slice(0, 50)])
@@ -952,11 +951,9 @@ export default function AIPanel({ isOpen, onClose, mode, onToggleMode, initialQu
         const full = (liveInputAccRef.current + ' ' + data.text).trim()
         liveInputAccRef.current = full
         setLiveInputText(full)
-        // If finished arrives, delegate immediately
-        if (data.finished && full.length > 3 && !currentTurnDelegated) {
-          currentTurnDelegated = true
-          console.log('[LIVE-DELEGATE] Triggered on finished input:', full)
-          delegateToTextGemini(full)
+        // Mark that input is finalized — delegation deferred to turn-complete (after AI response)
+        if (data.finished && full.length > 3) {
+          console.log('[LIVE-DELEGATE] Input finished, will delegate after turn complete:', full)
         }
       }
       if (data.type === 'output') {
@@ -972,12 +969,22 @@ export default function AIPanel({ isOpen, onClose, mode, onToggleMode, initialQu
       const userText = liveInputAccRef.current.trim()
       console.log('[LIVE-TURN] Complete. user:', userText?.slice(0, 50), 'ai:', aiText?.slice(0, 50), 'delegated:', currentTurnDelegated)
 
-      // Save voice AI response to chat
-      if (aiText) {
-        setMessages(prev => [...prev, { role: 'ai', source: 'gemini', content: '', blocks: [{ type: 'text', content: `🎙️ ${aiText}` }] }])
+      // Order: user input → live AI response → delegation
+      // 1. Add user input + AI voice response to chat
+      if (aiText || userText) {
+        setMessages(prev => {
+          const newMsgs = [...prev]
+          if (userText) {
+            newMsgs.push({ role: 'user', content: userText, voice: true })
+          }
+          if (aiText) {
+            newMsgs.push({ role: 'ai', source: 'gemini', content: '', blocks: [{ type: 'text', content: `🎙️ ${aiText}` }] })
+          }
+          return newMsgs
+        })
       }
 
-      // Fallback: if we never got finished input transcription, delegate now with whatever we have
+      // 2. Delegate to text Gemini AFTER AI response is in chat
       if (userText.length > 3 && !currentTurnDelegated) {
         currentTurnDelegated = true
         delegateToTextGemini(userText)
